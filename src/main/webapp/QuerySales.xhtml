@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Consultar ofertas</ui:define>
+
+    <ui:define name="body">
+        <h3>Buscar ofertas</h3>
+
+        <h:form id="searchForm">
+            Título contiene:
+            <h:inputText id="searchText" value="#{querySales.searchText}" />
+            <h:commandButton value="Buscar" action="#{querySales.search}" />
+
+            <h:messages id="messages" style="color:blue" />
+
+            <h:dataTable id="salesTable" value="#{querySales.sales}" var="sale" border="1"
+                rendered="#{not empty querySales.sales}">
+                <h:column>
+                    <f:facet name="header">Título</f:facet>
+                    #{sale.title}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Precio (€)</f:facet>
+                    <h:outputText value="#{sale.price}">
+                        <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Fecha de publicación</f:facet>
+                    <h:outputText value="#{sale.pubDate}">
+                        <f:convertDateTime pattern="dd/MM/yyyy" />
+                    </h:outputText>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>

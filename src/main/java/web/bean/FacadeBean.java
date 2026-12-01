@@ -9,7 +9,6 @@ import configuration.ConfigXML;
  * Todos los beans comparten la misma instancia de BLFacade.
  */
 public final class FacadeBean {
-
     private static BLFacade businessLogic;
 
     private FacadeBean() {
