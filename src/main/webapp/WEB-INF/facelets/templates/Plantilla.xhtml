@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <title>
+        <ui:insert name="titulo">Market</ui:insert>
+    </title>
+</h:head>
+
+<h:body>
+    <h1 style="text-align: center">Market</h1>
+
+    <h:panelGrid columns="2" border="1" cellpadding="10" style="margin: 0 auto">
+        <h:panelGrid columns="1" style="background-color: lightblue">
+            <ui:include src="Menu.xhtml" />
+        </h:panelGrid>
+
+        <h:panelGrid columns="1">
+            <ui:insert name="cuerpo">En construcción...</ui:insert>
+        </h:panelGrid>
+    </h:panelGrid>
+
+    <ui:insert name="pie-pagina">
+        <h4 style="color: blue; text-align: center">&#169; Ingeniería del Software II</h4>
+    </ui:insert>
+</h:body>
+
+</html>
