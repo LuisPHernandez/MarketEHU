@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Detalles de la oferta</ui:define>
+
+    <ui:define name="body">
+        <h3>Detalles de la oferta</h3>
+
+        <h:panelGroup rendered="#{empty showSale.sale}">
+            No se ha seleccionado ninguna oferta.
+        </h:panelGroup>
+
+        <h:panelGrid columns="2" cellpadding="5" rendered="#{not empty showSale.sale}">
+            <h:outputText value="Título:" />
+            <h:outputText value="#{showSale.sale.title}" />
+
+            <h:outputText value="Descripción:" />
+            <h:outputText value="#{showSale.sale.description}" />
+
+            <h:outputText value="Estado:" />
+            <h:outputText value="#{showSale.statusLabel}" />
+
+            <h:outputText value="Precio (€):" />
+            <h:outputText value="#{showSale.sale.price}">
+                <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+            </h:outputText>
+
+            <h:outputText value="Fecha de publicación:" />
+            <h:outputText value="#{showSale.sale.pubDate}">
+                <f:convertDateTime pattern="dd/MM/yyyy" />
+            </h:outputText>
+
+            <h:outputText value="Vendedor:" />
+            <h:outputText value="#{showSale.sale.seller.name}" />
+        </h:panelGrid>
+
+        <br />
+        <h:link value="Volver a la búsqueda" outcome="QuerySales" />
+    </ui:define>
+</ui:composition>
+
+</html>

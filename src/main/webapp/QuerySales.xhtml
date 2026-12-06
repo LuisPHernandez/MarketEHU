@@ -33,6 +33,11 @@
                         <f:convertDateTime pattern="dd/MM/yyyy" />
                     </h:outputText>
                 </h:column>
+                <h:column>
+                    <h:commandButton value="Ver" action="show">
+                        <f:setPropertyActionListener target="#{showSale.sale}" value="#{sale}" />
+                    </h:commandButton>
+                </h:column>
             </h:dataTable>
         </h:form>
     </ui:define>
