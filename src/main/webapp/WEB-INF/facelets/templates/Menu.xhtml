@@ -5,7 +5,21 @@
     <hr />
     <h:link value="- Inicio" outcome="Main" /><br />
     <h:link value="- Consultar ofertas" outcome="QuerySales" /><br />
-    <h:link value="- Crear oferta" outcome="CreateSale" />
+
+    <h:panelGroup rendered="#{not login.loggedIn}">
+        <h:link value="- Iniciar sesión" outcome="Login" /><br />
+        <h:link value="- Registrarse" outcome="Register" />
+    </h:panelGroup>
+
+    <h:panelGroup rendered="#{login.loggedIn}">
+        <h:link value="- Crear oferta" outcome="CreateSale" /><br />
+        <hr />
+        Hola,
+        <h:outputText value="#{login.userName}" /><br />
+        <h:form id="logoutForm">
+            <h:commandLink value="Cerrar sesión" action="#{login.logout}" />
+        </h:form>
+    </h:panelGroup>
 </ui:composition>
 
 </html>

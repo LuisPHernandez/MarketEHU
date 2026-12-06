@@ -5,6 +5,15 @@
     xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
     version="3.0">
 
+    <!-- Login -->
+    <navigation-rule>
+        <from-view-id>/Login.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/Main.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
     <!-- Query Sales -->
     <navigation-rule>
         <from-view-id>/QuerySales.xhtml</from-view-id>

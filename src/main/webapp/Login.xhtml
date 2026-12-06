@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Iniciar sesión</ui:define>
+
+    <ui:define name="body">
+        <h3>Iniciar sesión</h3>
+
+        <h:form id="loginForm">
+            <h:panelGrid columns="3" cellpadding="5">
+                <h:outputText value="Usuario:" />
+                <h:inputText id="name" value="#{login.name}" required="true"
+                    requiredMessage="Introduce tu nombre de usuario." />
+                <h:message for="name" style="color:red" />
+
+                <h:outputText value="Contraseña:" />
+                <h:inputSecret id="password" value="#{login.password}" required="true"
+                    requiredMessage="Introduce tu contraseña." />
+                <h:message for="password" style="color:red" />
+            </h:panelGrid>
+
+            <h:commandButton value="Iniciar sesión" action="#{login.login}" />
+            <h:messages globalOnly="true" style="color:red" />
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>
