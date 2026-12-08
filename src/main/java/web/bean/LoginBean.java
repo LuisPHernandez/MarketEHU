@@ -56,9 +56,13 @@ public class LoginBean implements Serializable {
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Usuario o contraseña incorrectos.", null));
             return null;
         }
-        userEmail = seller.getEmail();
-        userName = seller.getName();
+        startSession(seller);
         return "ok";
+    }
+
+    public void startSession(Seller seller) {
+        this.userEmail = seller.getEmail();
+        this.userName = seller.getName();
     }
 
     public String logout() {

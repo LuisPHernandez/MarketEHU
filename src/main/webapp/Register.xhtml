@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Registrarse</ui:define>
+
+    <ui:define name="body">
+        <h3>Registrarse</h3>
+
+        <h:form id="registerForm">
+            <h:panelGrid columns="3" cellpadding="5">
+                <h:outputText value="Usuario:" />
+                <h:inputText id="name" value="#{register.name}" required="true"
+                    requiredMessage="Introduce un nombre de usuario." />
+                <h:message for="name" style="color:red" />
+
+                <h:outputText value="Correo electrónico:" />
+                <h:inputText id="email" value="#{register.email}" required="true"
+                    requiredMessage="Introduce tu correo electrónico."
+                    validatorMessage="El correo electrónico no tiene un formato válido.">
+                    <f:validateRegex pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" />
+                </h:inputText>
+                <h:message for="email" style="color:red" />
+
+                <h:outputText value="Contraseña:" />
+                <h:inputSecret id="password" value="#{register.password}" required="true"
+                    requiredMessage="Introduce una contraseña." />
+                <h:message for="password" style="color:red" />
+
+                <h:outputText value="Confirma contraseña:" />
+                <h:inputSecret id="confirmPassword" value="#{register.confirmPassword}" required="true"
+                    requiredMessage="Repite la contraseña." />
+                <h:message for="confirmPassword" style="color:red" />
+            </h:panelGrid>
+
+            <h:commandButton value="Registrarse" action="#{register.register}" />
+            <h:messages globalOnly="true" style="color:red" />
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>

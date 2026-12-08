@@ -15,6 +15,16 @@
     </navigation-case>
     </navigation-rule>
 
+    <!-- Register -->
+    <navigation-rule>
+        <from-view-id>/Register.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/MySales.xhtml</to-view-id>
+            <redirect />
+        </navigation-case>
+    </navigation-rule>
+
     <!-- Query Sales -->
     <navigation-rule>
         <from-view-id>/QuerySales.xhtml</from-view-id>
