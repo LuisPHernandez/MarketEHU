@@ -10,8 +10,9 @@
         <from-view-id>/Login.xhtml</from-view-id>
         <navigation-case>
             <from-outcome>ok</from-outcome>
-            <to-view-id>/Main.xhtml</to-view-id>
-        </navigation-case>
+            <to-view-id>/MySales.xhtml</to-view-id>
+        <redirect />
+    </navigation-case>
     </navigation-rule>
 
     <!-- Query Sales -->

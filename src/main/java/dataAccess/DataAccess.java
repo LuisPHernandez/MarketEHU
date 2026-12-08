@@ -348,6 +348,14 @@ public class DataAccess {
         return 0;
     }
 
+    public List<Sale> getSellerSales(String email) {
+        Seller seller = db.find(Seller.class, email);
+        if (seller == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(seller.getSales());
+    }
+
     public List<Sale> getSoldItems(String email) {
         Seller s = db.find(Seller.class, email);
         List<Sale> sold = new ArrayList<>();

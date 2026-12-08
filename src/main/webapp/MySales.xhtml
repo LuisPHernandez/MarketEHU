@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Mis ventas</ui:define>
+
+    <ui:define name="body">
+        <h3>Mis ventas</h3>
+
+        <h:panelGroup rendered="#{not login.loggedIn}">
+            Debes iniciar sesión para ver tus ventas.
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{login.loggedIn and empty mySales.sales}">
+            Todavía no has publicado ninguna oferta.
+        </h:panelGroup>
+
+        <h:dataTable value="#{mySales.sales}" var="sale" border="1" rendered="#{not empty mySales.sales}">
+            <h:column>
+                <f:facet name="header">Título</f:facet>
+                #{sale.title}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Precio (€)</f:facet>
+                <h:outputText value="#{sale.price}">
+                    <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+                </h:outputText>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Fecha de publicación</f:facet>
+                <h:outputText value="#{sale.pubDate}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" />
+                </h:outputText>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Situación</f:facet>
+                #{empty sale.buyer ? 'En venta' : 'Vendida'}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Comprador</f:facet>
+                #{sale.buyer.name}
+            </h:column>
+        </h:dataTable>
+    </ui:define>
+</ui:composition>
+
+</html>
