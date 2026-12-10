@@ -9,7 +9,7 @@ import javax.jws.WebMethod;
 import javax.jws.WebService;
 import javax.xml.ws.WebServiceException;
 
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 import domain.Admin;
 import domain.Eskaera;
 import domain.Salaketa;
@@ -34,15 +34,15 @@ public class BLFacadeImplementation implements BLFacade {
     private static final Logger LOGGER = Logger.getLogger(BLFacadeImplementation.class.getName());
 
     private static final String basePath = "src/main/resources/images/";
-    DataAccess dbManager;
+    HibernateDataAccess dbManager;
 
     public BLFacadeImplementation() {
         LOGGER.info("Creating BLFacadeImplementation instance");
-        dbManager = new DataAccess();
+        dbManager = new HibernateDataAccess();
     }
 
-    public BLFacadeImplementation(DataAccess da) {
-        System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
+    public BLFacadeImplementation(HibernateDataAccess da) {
+        System.out.println("Creating BLFacadeImplementation instance with HibernateDataAccess parameter");
         dbManager = da;
     }
 
@@ -96,12 +96,6 @@ public class BLFacadeImplementation implements BLFacade {
     @WebMethod
     public BufferedImage getFile(String fileName) {
         return dbManager.getFile(fileName);
-    }
-
-    public void close() {
-        DataAccess dB4oManager = new DataAccess();
-        dB4oManager.close();
-
     }
 
     /**

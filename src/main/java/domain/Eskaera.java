@@ -7,17 +7,17 @@ import jakarta.persistence.*;
 
 @Entity
 public class Eskaera implements Serializable {
-    @Id 
+    @Id
     @GeneratedValue
     private Integer id;
     private String title;
     private String description;
-    private boolean isClosed; 
+    private boolean isClosed;
 
-    @ManyToOne 
+    @ManyToOne
     private Seller buyer;
 
-    @OneToMany(cascade=CascadeType.ALL, fetch=FetchType.EAGER)
+    @OneToMany(mappedBy = "eskaera", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Eskaintza> eskaintzak;
 
     public Eskaera(String title, String description, Seller buyer) {
@@ -29,16 +29,45 @@ public class Eskaera implements Serializable {
     }
 
     // Getters y Setters
-    public Integer getId() { return id; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
-    public boolean isClosed() { return isClosed; }
-    public void setClosed(boolean isClosed) { this.isClosed = isClosed; }
-    public Seller getBuyer() { return buyer; }
-    public void setBuyer(Seller buyer) { this.buyer = buyer; }
-    public List<Eskaintza> getEskaintzak() { return eskaintzak; }
+    public Integer getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public boolean isClosed() {
+        return isClosed;
+    }
+
+    public void setClosed(boolean isClosed) {
+        this.isClosed = isClosed;
+    }
+
+    public Seller getBuyer() {
+        return buyer;
+    }
+
+    public void setBuyer(Seller buyer) {
+        this.buyer = buyer;
+    }
+
+    public List<Eskaintza> getEskaintzak() {
+        return eskaintzak;
+    }
 
     public void addEskaintza(Eskaintza e) {
         this.eskaintzak.add(e);
@@ -47,11 +76,9 @@ public class Eskaera implements Serializable {
     public Eskaera() {
     }
 
-    
     public void setEskaintzak(List<Eskaintza> eskaintzak) {
         this.eskaintzak = eskaintzak;
     }
-    
 
     public void setId(Integer id) {
         this.id = id;

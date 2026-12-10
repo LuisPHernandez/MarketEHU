@@ -11,35 +11,36 @@ import jakarta.persistence.*;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.XmlTransient; 
+import javax.xml.bind.annotation.XmlTransient;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Seller implements Serializable {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	@XmlID
-	@Id 
+	@Id
 	private String email;
-	private String name; 
+	private String name;
 	private String pass;
-	
-	@XmlTransient 
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+
+	@XmlTransient
+	@OneToMany(mappedBy = "seller", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
-	
-	@XmlTransient 
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+
+	@XmlTransient
+	@OneToMany(mappedBy = "buyer", fetch = FetchType.LAZY)
 	private List<Sale> purchasedSales = new ArrayList<Sale>();
-	
-	@XmlTransient 
-	@OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+
+	@XmlTransient
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(name = "seller_basket")
 	private List<Sale> basket = new ArrayList<>();
 
 	// --- AQUI ESTABA EL ERROR: Faltaba el @XmlTransient para evitar el bucle ---
 	@XmlTransient
-	@OneToMany(mappedBy="seller", cascade=CascadeType.ALL, fetch=FetchType.EAGER)
+	@OneToMany(mappedBy = "seller", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	private List<Mugimenduak> movements = new ArrayList<>();
 
 	private float money = 0;
@@ -47,13 +48,13 @@ public class Seller implements Serializable {
 	public Seller() {
 		super();
 	}
-	
+
 	public Seller(String email, String name, String pass) {
 		this.email = email;
 		this.name = name;
 		this.pass = pass;
 	}
-	
+
 	public String getEmail() {
 		return email;
 	}
@@ -69,120 +70,122 @@ public class Seller implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	
-	public String toString(){
-		return email+";"+name;
+
+	public String toString() {
+		return email + ";" + name;
 	}
-	
+
 	/**
 	 * This method creates/adds a sale to a seller
 	 */
-	public Sale addSale(String title, String description, int status, float price,  Date pubDate, File file)  {
-		Sale sale=new Sale(title, description, status, price,  pubDate, file, this);
-        sales.add(sale);
-        return sale;
+	public Sale addSale(String title, String description, int status, float price, Date pubDate, File file) {
+		Sale sale = new Sale(title, description, status, price, pubDate, file, this);
+		sales.add(sale);
+		return sale;
 	}
 
 	/**
 	 * This method checks if the ride already exists for that driver
 	 */
-	public boolean doesSaleExist(String title)  {	
-		for (Sale s:sales)
-			if ( s.getTitle().compareTo(title)==0 )
-			 return true;
+	public boolean doesSaleExist(String title) {
+		for (Sale s : sales)
+			if (s.getTitle().compareTo(title) == 0)
+				return true;
 		return false;
 	}
-		
+
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj) {
-			return true;}
+			return true;
+		}
 		if (obj == null || getClass() != obj.getClass()) {
-			return false;}
-		
+			return false;
+		}
+
 		Seller other = (Seller) obj;
 		return Objects.equals(email, other.email);
 	}
-	
+
 	@Override
 	public int hashCode() {
-	    return Objects.hashCode(email);
+		return Objects.hashCode(email);
 	}
 
 	public List<Sale> getPurchasedSales() {
-	    return purchasedSales;
+		return purchasedSales;
 	}
 
 	public void setPurchasedSales(List<Sale> purchasedSales) {
-	    this.purchasedSales = purchasedSales;
+		this.purchasedSales = purchasedSales;
 	}
 
 	public void addPurchasedSale(Sale sale) {
-	    this.purchasedSales.add(sale);
+		this.purchasedSales.add(sale);
 	}
 
 	public void removeSale(Sale sale) {
-	    this.sales.remove(sale);
+		this.sales.remove(sale);
 	}
 
 	public float getMoney() {
-	    return money;
+		return money;
 	}
 
 	public void setMoney(float money) {
-	    this.money = money;
+		this.money = money;
 	}
 
 	public void addMoney(float money) {
-	    this.money += money;
+		this.money += money;
 	}
 
 	public boolean subtractMoney(float money) {
-	    if (this.money >= money) {
-	        this.money -= money;
-	        return true;
-	    }
-	    return false;
+		if (this.money >= money) {
+			this.money -= money;
+			return true;
+		}
+		return false;
 	}
-	
+
 	public List<Sale> getSales() {
-	    return sales;
+		return sales;
 	}
-	
+
 	public List<Sale> getBasket() {
-	    return basket;
+		return basket;
 	}
 
 	public void setBasket(List<Sale> basket) {
-	    this.basket = basket;
+		this.basket = basket;
 	}
-	
+
 	public boolean addToBasket(Sale sale) {
-	    if (!basket.contains(sale)) {
-	        basket.add(sale);
-	        return true;
-	    }
-	    return false;
+		if (!basket.contains(sale)) {
+			basket.add(sale);
+			return true;
+		}
+		return false;
 	}
 
 	public void removeFromBasket(Sale sale) {
-	    basket.remove(sale);
+		basket.remove(sale);
 	}
 
 	public void clearBasket() {
-	    basket.clear();
+		basket.clear();
 	}
 
-    public List<Mugimenduak> getMovements() {
-        return movements;
-    }
+	public List<Mugimenduak> getMovements() {
+		return movements;
+	}
 
-    public void setMovements(List<Mugimenduak> movements) {
-        this.movements = movements;
-    }
+	public void setMovements(List<Mugimenduak> movements) {
+		this.movements = movements;
+	}
 
-    public void addMovement(Mugimenduak m) {
-        this.movements.add(m);
-        m.setSeller(this); 
-    }
+	public void addMovement(Mugimenduak m) {
+		this.movements.add(m);
+		m.setSeller(this);
+	}
 }
