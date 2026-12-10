@@ -1,8 +1,8 @@
 package web.bean;
 
 import businesslogic.BLFacade;
-import businesslogic.BLFactory;
-import configuration.ConfigXML;
+import businesslogic.BLFacadeImplementation;
+import dataAccess.HibernateDataAccess;
 
 /**
  * Punto único de acceso a la lógica de negocio desde la capa web.
@@ -16,8 +16,7 @@ public final class FacadeBean {
 
     public static synchronized BLFacade getBusinessLogic() {
         if (businessLogic == null) {
-            ConfigXML c = ConfigXML.getInstance();
-            businessLogic = new BLFactory().getBusinessLogicFactory(c.isBusinessLogicLocal());
+            businessLogic = new BLFacadeImplementation(new HibernateDataAccess());
         }
         return businessLogic;
     }

@@ -1,11 +1,8 @@
 package domain;
 
 import java.io.Serializable;
-import javax.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
+import jakarta.persistence.*;
 
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Salaketa implements Serializable {
 

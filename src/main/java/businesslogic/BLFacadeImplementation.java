@@ -5,11 +5,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.logging.Logger;
 
-import javax.jws.WebMethod;
-import javax.jws.WebService;
-import javax.xml.ws.WebServiceException;
 
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 import domain.Admin;
 import domain.Eskaera;
 import domain.Salaketa;
@@ -28,28 +25,26 @@ import java.io.IOException;
 /**
  * It implements the business logic as a web service.
  */
-@WebService(endpointInterface = "businessLogic.BLFacade")
 public class BLFacadeImplementation implements BLFacade {
     private static final int BASE_SIZE = 160;
     private static final Logger LOGGER = Logger.getLogger(BLFacadeImplementation.class.getName());
 
     private static final String basePath = "src/main/resources/images/";
-    DataAccess dbManager;
+    HibernateDataAccess dbManager;
 
     public BLFacadeImplementation() {
         LOGGER.info("Creating BLFacadeImplementation instance");
-        dbManager = new DataAccess();
+        dbManager = new HibernateDataAccess();
     }
 
-    public BLFacadeImplementation(DataAccess da) {
-        System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
+    public BLFacadeImplementation(HibernateDataAccess da) {
+        System.out.println("Creating BLFacadeImplementation instance with HibernateDataAccess parameter");
         dbManager = da;
     }
 
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
             File file)
             throws FileNotUploadedException, MustBeLaterThanTodayException, SaleAlreadyExistException {
@@ -63,7 +58,6 @@ public class BLFacadeImplementation implements BLFacade {
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public List<Sale> getSales(String desc) {
         dbManager.open();
         List<Sale> rides = dbManager.getSales(desc);
@@ -74,7 +68,6 @@ public class BLFacadeImplementation implements BLFacade {
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public ExtendedIterator<Sale> getSalesIterator(String desc) {
         return new ExtendedIteratorSales(getSales(desc));
     }
@@ -82,7 +75,6 @@ public class BLFacadeImplementation implements BLFacade {
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public List<Sale> getPublishedSales(String desc, Date pubDate) {
         dbManager.open();
         List<Sale> rides = dbManager.getPublishedSales(desc, pubDate);
@@ -93,21 +85,13 @@ public class BLFacadeImplementation implements BLFacade {
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public BufferedImage getFile(String fileName) {
         return dbManager.getFile(fileName);
-    }
-
-    public void close() {
-        DataAccess dB4oManager = new DataAccess();
-        dB4oManager.close();
-
     }
 
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public void initializeBD() {
         dbManager.open();
         dbManager.initializeDB();
@@ -117,18 +101,16 @@ public class BLFacadeImplementation implements BLFacade {
     /**
      * {@inheritDoc}
      */
-    @WebMethod
     public Image downloadImage(String imageName) {
         File image = new File(basePath + imageName);
         try {
             return ImageIO.read(image);
         } catch (IOException e) {
-            throw new WebServiceException(
+            throw new RuntimeException(
                     "Could not read image: " + imageName, e);
         }
     }
 
-    @WebMethod
     public Seller isLogged(String log, String pass) {
         dbManager.open();
         Seller s = dbManager.isLogged(log, pass);
@@ -136,7 +118,6 @@ public class BLFacadeImplementation implements BLFacade {
         return s;
     }
 
-    @WebMethod
     public Seller isRegister(String erabiltzaile, String helbidea, String pass, String confirmPass) {
         dbManager.open();
         Seller s = dbManager.isRegister(erabiltzaile, helbidea, pass, confirmPass);
@@ -144,7 +125,6 @@ public class BLFacadeImplementation implements BLFacade {
         return s;
     }
 
-    @WebMethod
     public boolean buyProduct(String buyerEmail, Integer saleNumber) {
         dbManager.open();
         boolean success = dbManager.buyProduct(buyerEmail, saleNumber);
@@ -152,7 +132,6 @@ public class BLFacadeImplementation implements BLFacade {
         return success;
     }
 
-    @WebMethod
     public List<Sale> getPurchasedItems(String email) {
         dbManager.open();
         List<Sale> items = dbManager.getPurchasedItems(email);
@@ -160,7 +139,6 @@ public class BLFacadeImplementation implements BLFacade {
         return items;
     }
 
-    @WebMethod
     public boolean addMoney(String email, float zenbat) {
         dbManager.open();
         boolean res = dbManager.addMoney(email, zenbat);
@@ -168,7 +146,6 @@ public class BLFacadeImplementation implements BLFacade {
         return res;
     }
 
-    @WebMethod
     public float getMoney(String email) {
         dbManager.open();
         float money = dbManager.getMoney(email);
@@ -176,7 +153,6 @@ public class BLFacadeImplementation implements BLFacade {
         return money;
     }
 
-    @WebMethod
     public List<Sale> getSellerSales(String email) {
         dbManager.open();
         List<Sale> sales = dbManager.getSellerSales(email);
@@ -184,7 +160,6 @@ public class BLFacadeImplementation implements BLFacade {
         return sales;
     }
 
-    @WebMethod
     public List<Sale> getSoldItems(String email) {
         dbManager.open();
         List<Sale> items = dbManager.getSoldItems(email);
@@ -192,7 +167,6 @@ public class BLFacadeImplementation implements BLFacade {
         return items;
     }
 
-    @WebMethod
     public boolean reportSale(String userEmail, Integer saleNumber, String reason) {
         dbManager.open();
         boolean res = dbManager.reportSale(userEmail, saleNumber, reason);
@@ -200,7 +174,6 @@ public class BLFacadeImplementation implements BLFacade {
         return res;
     }
 
-    @WebMethod
     public List<Sale> getReportedSales() {
         dbManager.open();
         List<Sale> rep = dbManager.getReportedSales();
@@ -208,7 +181,6 @@ public class BLFacadeImplementation implements BLFacade {
         return rep;
     }
 
-    @WebMethod
     public boolean resolveReport(Integer saleNumber, Salaketa sal, boolean aceptar) {
         dbManager.open();
         boolean rep = dbManager.resolveReport(saleNumber, sal, aceptar);
@@ -216,7 +188,6 @@ public class BLFacadeImplementation implements BLFacade {
         return rep;
     }
 
-    @WebMethod
     public boolean addErreklamazioa(Integer saleNumber, String reason, String buyerEmail) {
         dbManager.open();
         boolean res = dbManager.addErreklamazioa(saleNumber, reason, buyerEmail);
@@ -224,7 +195,6 @@ public class BLFacadeImplementation implements BLFacade {
         return res;
     }
 
-    @WebMethod
     public List<Sale> getClaimedSales() {
         dbManager.open();
         List<Sale> res = dbManager.getClaimedSales();
@@ -232,7 +202,6 @@ public class BLFacadeImplementation implements BLFacade {
         return res;
     }
 
-    @WebMethod
     public boolean resolveErreklamazioa(Integer saleNumber, boolean accept) {
         dbManager.open();
         boolean res = dbManager.resolveErreklamazioa(saleNumber, accept);
@@ -240,7 +209,6 @@ public class BLFacadeImplementation implements BLFacade {
         return res;
     }
 
-    @WebMethod
     public Admin isAdmin(String log, String pass) {
         dbManager.open();
         Admin a = dbManager.isAdmin(log, pass);
@@ -248,7 +216,6 @@ public class BLFacadeImplementation implements BLFacade {
         return a;
     }
 
-    @WebMethod
     public boolean addToBasket(String buyerEmail, Integer saleNumber) {
         dbManager.open();
         boolean a = dbManager.addToBasket(buyerEmail, saleNumber);
@@ -256,7 +223,6 @@ public class BLFacadeImplementation implements BLFacade {
         return a;
     }
 
-    @WebMethod
     public boolean removeFromBasket(String buyerEmail, Integer saleNumber) {
         dbManager.open();
         boolean a = dbManager.removeFromBasket(buyerEmail, saleNumber);
@@ -264,7 +230,6 @@ public class BLFacadeImplementation implements BLFacade {
         return a;
     }
 
-    @WebMethod
     public List<Sale> getBasket(String buyerEmail) {
         dbManager.open();
         List<Sale> a = dbManager.getBasket(buyerEmail);
@@ -272,7 +237,6 @@ public class BLFacadeImplementation implements BLFacade {
         return a;
     }
 
-    @WebMethod
     public boolean buyBasket(String buyerEmail) {
         dbManager.open();
         boolean a = dbManager.buyBasket(buyerEmail);
@@ -280,7 +244,6 @@ public class BLFacadeImplementation implements BLFacade {
         return a;
     }
 
-    @WebMethod
     public boolean createEskaera(String buyerEmail, String title, String description) {
         dbManager.open();
         boolean success = dbManager.createEskaera(buyerEmail, title, description);
@@ -288,7 +251,6 @@ public class BLFacadeImplementation implements BLFacade {
         return success;
     }
 
-    @WebMethod
     public List<Eskaera> getOpenEskaerak() {
         dbManager.open();
         List<Eskaera> lista = dbManager.getOpenEskaerak();
@@ -296,7 +258,6 @@ public class BLFacadeImplementation implements BLFacade {
         return lista;
     }
 
-    @WebMethod
     public boolean addEskaintza(Integer eskaeraId, String sellerEmail, float price, String message) {
         dbManager.open();
         boolean success = dbManager.addEskaintza(eskaeraId, sellerEmail, price, message);
@@ -304,7 +265,6 @@ public class BLFacadeImplementation implements BLFacade {
         return success;
     }
 
-    @WebMethod
     public boolean acceptEskaintza(Integer eskaeraId, Integer eskaintzaId) {
         dbManager.open();
         boolean success = dbManager.acceptEskaintza(eskaeraId, eskaintzaId);
@@ -312,7 +272,6 @@ public class BLFacadeImplementation implements BLFacade {
         return success;
     }
 
-    @WebMethod
     public boolean confirmArrival(Integer saleNumber) {
         dbManager.open();
         boolean ok = dbManager.confirmArrival(saleNumber);

@@ -2,7 +2,7 @@ package domain;
 
 import java.io.Serializable;
 import java.util.Date;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 public class Mugimenduak implements Serializable {

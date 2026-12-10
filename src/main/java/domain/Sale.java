@@ -8,21 +8,13 @@ import java.util.List;
 
 
 import javax.imageio.ImageIO;
-import javax.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.XmlIDREF;
-import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import jakarta.persistence.*;
 
 @SuppressWarnings("serial")
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Sale implements Serializable {
 	
-	@XmlID
 	@Id 
-	@XmlJavaTypeAdapter(IntegerAdapter.class)
 	@GeneratedValue
 	private Integer saleNumber;
 	private String title;
@@ -42,7 +34,6 @@ public class Sale implements Serializable {
 	@OneToOne(cascade=CascadeType.ALL)
     private Bidalketa bidalketa;
 	
-	// --- CAMBIO CLAVE: Eliminado @XmlIDREF y a�adido EAGER ---
 	@ManyToOne(fetch=FetchType.EAGER) 
 	private Seller seller;
 	
