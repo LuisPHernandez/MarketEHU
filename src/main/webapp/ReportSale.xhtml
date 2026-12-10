@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Denunciar oferta</ui:define>
+
+
+    <ui:define name="body">
+        <h3>Denunciar oferta</h3>
+
+        <h:panelGroup rendered="#{not reportSale.allowed}">
+            <p>No puedes denunciar esta oferta.</p>
+        </h:panelGroup>
+
+        <h:form id="reportForm" rendered="#{reportSale.allowed}">
+            <h:panelGrid columns="3" cellpadding="5">
+                <h:outputText value="Oferta:" />
+                <h:outputText value="#{showSale.sale.title}" />
+                <h:outputText value="" />
+
+                <h:outputText value="Motivo:" />
+                <h:inputTextarea id="reason" value="#{reportSale.reason}" required="true" rows="4"
+                    requiredMessage="El motivo es obligatorio." />
+                <h:message for="reason" style="color:red" />
+
+            </h:panelGrid>
+            <h:commandButton value="Denunciar" action="#{reportSale.report}" />
+            <h:messages globalOnly="true" style="color:red" />
+        </h:form>
+        <br />
+        <h:link value="Volver a la oferta" outcome="ShowSale" />
+    </ui:define>
+
+</ui:composition>
+
+</html>

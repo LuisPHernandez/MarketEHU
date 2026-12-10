@@ -43,5 +43,14 @@
             <redirect />
         </navigation-case>
     </navigation-rule>
+    <!-- Report Sale -->
+    <navigation-rule>
+        <from-view-id>/ReportSale.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/ShowSale.xhtml</to-view-id>
+            <redirect />
+        </navigation-case>
+    </navigation-rule>
 
 </faces-config>

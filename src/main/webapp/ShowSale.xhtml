@@ -36,6 +36,13 @@
             <h:outputText value="#{showSale.sale.seller.name}" />
         </h:panelGrid>
 
+        <h:messages globalOnly="true" style="color:green" />
+
+        <h:panelGroup rendered="#{reportSale.allowed}">
+            <br />
+            <h:link value="Denunciar oferta" outcome="ReportSale" />
+        </h:panelGroup>
+
         <br />
         <h:link value="Volver a la búsqueda" outcome="QuerySales" />
     </ui:define>
