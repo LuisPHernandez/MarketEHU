@@ -1,8 +1,6 @@
 package domain;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.Serializable;
+import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -11,29 +9,14 @@ import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
-
-import configuration.ConfigXML;
+import configuration.ImageConfig;
+import jakarta.persistence.*;
 
 @SuppressWarnings("serial")
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Sale implements Serializable {
 	
-	@XmlID
 	@Id 
-	@XmlJavaTypeAdapter(IntegerAdapter.class)
 	@GeneratedValue
 	private Integer saleNumber;
 	private String title;
@@ -53,7 +36,6 @@ public class Sale implements Serializable {
 	@OneToOne(cascade=CascadeType.ALL)
     private Bidalketa bidalketa;
 	
-	// --- CAMBIO CLAVE: Eliminado @XmlIDREF y a�adido EAGER ---
 	@ManyToOne(fetch=FetchType.EAGER) 
 	private Seller seller;
 	
@@ -74,9 +56,9 @@ public class Sale implements Serializable {
 		
 		if (file != null) {
 			try {
-				Path folder = Paths.get(ConfigXML.getInstance().getImagesPath());
+				Path folder = Paths.get(ImageConfig.getImagesPath());
 				Files.createDirectories(folder);
-				// Nombre único, para evitar colisiones y problemas de caché en el navegador
+				// Nombre único, para evitar colisiones
 				String original = file.getName();
 				String extension = original.substring(original.lastIndexOf('.')).toLowerCase();
 				String uniqueName = UUID.randomUUID() + extension;

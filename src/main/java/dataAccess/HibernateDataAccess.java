@@ -4,25 +4,16 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.jws.WebMethod;
-import javax.persistence.EntityManager;
-import javax.persistence.EntityManagerFactory;
-import javax.persistence.Persistence;
-import javax.persistence.TypedQuery;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
-import configuration.ConfigXML;
 import configuration.UtilDate;
 import domain.Seller;
 import domain.Admin;
@@ -39,47 +30,33 @@ import exceptions.MustBeLaterThanTodayException;
 import exceptions.SaleAlreadyExistException;
 
 /**
- * It implements the data access to the objectDb database
+ * It implements the data access to the MariaDB database using Hibernate
  */
-public class DataAccess {
+public class HibernateDataAccess {
     private EntityManager db;
-    private EntityManagerFactory emf;
     private static final int baseSize = 160;
 
     private static final String basePath = "src/main/resources/images/";
 
-    ConfigXML c = ConfigXML.getInstance();
-
-    public DataAccess() {
-        boolean mustInitialize = c.isDatabaseLocal() ? prepareLocalDatabase() : c.isDatabaseInitialized();
+    public HibernateDataAccess() {
         open();
-        if (mustInitialize) {
+        if (isDatabaseEmpty()) {
             initializeDB();
         }
         close();
     }
 
     /**
-     * Crea la carpeta de la BD si no existe y, si initialize="true", borra la BD
-     * anterior.
+     * Comprueba si la BD todavía no tiene datos.
      * 
-     * @return true si la BD no existe y hay que llenarla con los datos de ejemplo
+     * @return true si no hay ningún vendedor guardado
      */
-    private boolean prepareLocalDatabase() {
-        Path dbPath = Paths.get(c.getDbFilename());
-        try {
-            Files.createDirectories(dbPath.getParent());
-            if (c.isDatabaseInitialized()) {
-                Files.deleteIfExists(dbPath);
-                Files.deleteIfExists(Paths.get(c.getDbFilename() + "$"));
-            }
-            return Files.notExists(dbPath);
-        } catch (IOException e) {
-            throw new IllegalStateException("No se pudo preparar la base de datos en " + dbPath, e);
-        }
+    private boolean isDatabaseEmpty() {
+        Long sellers = db.createQuery("SELECT COUNT(s) FROM Seller s", Long.class).getSingleResult();
+        return sellers == 0;
     }
 
-    public DataAccess(EntityManager db) {
+    public HibernateDataAccess(EntityManager db) {
         this.db = db;
     }
 
@@ -189,20 +166,8 @@ public class DataAccess {
     }
 
     public void open() {
-        String fileName = c.getDbFilename();
-        if (c.isDatabaseLocal()) {
-            emf = Persistence.createEntityManagerFactory("objectdb:" + fileName);
-            db = emf.createEntityManager();
-        } else {
-            Map<String, String> properties = new HashMap<String, String>();
-            properties.put("javax.persistence.jdbc.user", c.getUser());
-            properties.put("javax.persistence.jdbc.password", c.getPassword());
-
-            emf = Persistence.createEntityManagerFactory(
-                    "objectdb://" + c.getDatabaseNode() + ":" + c.getDatabasePort() + "/" + fileName, properties);
-            db = emf.createEntityManager();
-        }
-        System.out.println("DataAccess opened => isDatabaseLocal: " + c.isDatabaseLocal());
+        db = JPAUtil.getEntityManager();
+        System.out.println("HibernateDataAccess opened");
     }
 
     public BufferedImage getFile(String fileName) {
@@ -225,7 +190,6 @@ public class DataAccess {
         return resizedImage;
     }
 
-    @WebMethod
     public Seller isLogged(String log, String pass) {
         TypedQuery<Seller> query = db.createQuery("SELECT s FROM Seller s WHERE s.name=?1 AND s.pass=?2", Seller.class);
         query.setParameter(1, log);
@@ -236,7 +200,6 @@ public class DataAccess {
             return null;
     }
 
-    @WebMethod
     public Seller isRegister(String erabiltzaile, String helbidea, String pass, String confirmPass) {
         if (!pass.equals(confirmPass)) {
             return null;
@@ -390,7 +353,6 @@ public class DataAccess {
         }
     }
 
-    @WebMethod
     public List<Sale> getReportedSales() {
         try {
             TypedQuery<Sale> query = db.createQuery(
@@ -474,7 +436,6 @@ public class DataAccess {
         }
     }
 
-    @WebMethod
     public List<Sale> getClaimedSales() {
         try {
             TypedQuery<Sale> query = db.createQuery(
@@ -886,6 +847,6 @@ public class DataAccess {
 
     public void close() {
         db.close();
-        System.out.println("DataAcess closed");
+        System.out.println("HibernateDataAccess closed");
     }
 }

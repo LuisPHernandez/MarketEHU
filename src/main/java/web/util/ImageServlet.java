@@ -6,7 +6,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-import configuration.ConfigXML;
+import configuration.ImageConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,7 +24,7 @@ public class ImageServlet extends HttpServlet {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
-        Path image = Paths.get(ConfigXML.getInstance().getImagesPath(), requested.substring(1));
+        Path image = Paths.get(ImageConfig.getImagesPath(), requested.substring(1));
         if (!Files.exists(image)) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
