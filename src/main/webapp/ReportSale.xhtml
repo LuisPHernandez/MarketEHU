@@ -13,13 +13,13 @@
         </h:panelGroup>
 
         <h:form id="reportForm" rendered="#{reportSale.allowed}">
-            <h:panelGrid columns="3" cellpadding="5">
+            <h:panelGrid columns="3" styleClass="form-grid" columnClasses="label">
                 <h:outputText value="Oferta:" />
                 <h:outputText value="#{showSale.sale.title}" />
                 <h:outputText value="" />
 
                 <h:outputText value="Motivo:" />
-                <h:inputTextarea id="reason" value="#{reportSale.reason}" required="true" rows="4"
+                <h:inputTextarea id="reason" value="#{reportSale.reason}" required="true" rows="5" cols="45"
                     requiredMessage="El motivo es obligatorio." />
                 <h:message for="reason" style="color:red" />
 
@@ -27,8 +27,9 @@
             <h:commandButton value="Denunciar" action="#{reportSale.report}" />
             <h:messages globalOnly="true" style="color:red" />
         </h:form>
-        <br />
-        <h:link value="Volver a la oferta" outcome="ShowSale" />
+        <h:panelGroup layout="block" styleClass="actions">
+            <h:link value="Volver a la oferta" outcome="ShowSale" />
+        </h:panelGroup>
     </ui:define>
 
 </ui:composition>

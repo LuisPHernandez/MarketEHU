@@ -14,14 +14,14 @@
         </h:panelGroup>
 
         <h:form id="createForm" enctype="multipart/form-data" rendered="#{login.loggedIn}">
-            <h:panelGrid columns="3" cellpadding="5">
+            <h:panelGrid columns="3" styleClass="form-grid" columnClasses="label">
                 <h:outputText value="Título:" />
                 <h:inputText id="title" value="#{createSale.title}" required="true"
                     requiredMessage="Introduce un título." />
                 <h:message for="title" style="color:red" />
 
                 <h:outputText value="Descripción:" />
-                <h:inputTextarea id="description" value="#{createSale.description}" rows="4" required="true"
+                <h:inputTextarea id="description" value="#{createSale.description}" rows="4" cols="45" required="true"
                     requiredMessage="Introduce una descripción." />
                 <h:message for="description" style="color:red" />
 

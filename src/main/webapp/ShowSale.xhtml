@@ -12,7 +12,7 @@
             No se ha seleccionado ninguna oferta.
         </h:panelGroup>
 
-        <h:panelGrid columns="2" cellpadding="5" rendered="#{not empty showSale.sale}">
+        <h:panelGrid columns="2" styleClass="details" columnClasses="label" rendered="#{not empty showSale.sale}">
             <h:outputText value="Título:" />
             <h:outputText value="#{showSale.sale.title}" />
 
@@ -35,18 +35,15 @@
             <h:outputText value="Vendedor:" />
             <h:outputText value="#{showSale.sale.seller.name}" />
         </h:panelGrid>
-        <h:graphicImage value="/images/#{showSale.sale.fileName}" alt="Imagen de la oferta" style="max-width: 300px"
+        <h:graphicImage value="/images/#{showSale.sale.fileName}" alt="Imagen de la oferta" styleClass="sale-image"
             rendered="#{not empty showSale.sale.fileName}" />
 
         <h:messages globalOnly="true" style="color:green" />
 
-        <h:panelGroup rendered="#{reportSale.allowed}">
-            <br />
-            <h:link value="Denunciar oferta" outcome="ReportSale" />
+        <h:panelGroup layout="block" styleClass="actions">
+            <h:link value="Denunciar oferta" outcome="ReportSale" rendered="#{reportSale.allowed}" />
+            <h:link value="Volver a la búsqueda" outcome="QuerySales" />
         </h:panelGroup>
-
-        <br />
-        <h:link value="Volver a la búsqueda" outcome="QuerySales" />
     </ui:define>
 </ui:composition>
 

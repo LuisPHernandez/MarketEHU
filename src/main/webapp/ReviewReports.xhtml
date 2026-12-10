@@ -19,7 +19,7 @@
         </h:panelGroup>
 
         <h:form id="reportsForm">
-            <h:dataTable value="#{reviewReports.sales}" var="sale" border="1"
+            <h:dataTable value="#{reviewReports.sales}" var="sale" styleClass="data"
                 rendered="#{not empty reviewReports.sales}">
                 <h:column>
                     <f:facet name="header">Oferta</f:facet>
@@ -31,7 +31,7 @@
                 </h:column>
                 <h:column>
                     <f:facet name="header">Denuncias</f:facet>
-                    <h:dataTable value="#{sale.salaketak}" var="report" border="1">
+                    <h:dataTable value="#{sale.salaketak}" var="report" styleClass="data">
                         <h:column>
                             <f:facet name="header">Denunciante</f:facet>
                             #{report.userEmail}

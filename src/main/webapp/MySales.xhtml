@@ -16,7 +16,7 @@
             Todavía no has publicado ninguna oferta.
         </h:panelGroup>
 
-        <h:dataTable value="#{mySales.sales}" var="sale" border="1" rendered="#{not empty mySales.sales}">
+        <h:dataTable value="#{mySales.sales}" var="sale" styleClass="data" rendered="#{not empty mySales.sales}">
             <h:column>
                 <f:facet name="header">Título</f:facet>
                 #{sale.title}

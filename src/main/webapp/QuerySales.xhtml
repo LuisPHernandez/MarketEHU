@@ -15,7 +15,7 @@
 
             <h:messages id="messages" style="color:blue" />
 
-            <h:dataTable id="salesTable" value="#{querySales.sales}" var="sale" border="1"
+            <h:dataTable id="salesTable" value="#{querySales.sales}" var="sale" styleClass="data"
                 rendered="#{not empty querySales.sales}">
                 <h:column>
                     <f:facet name="header">Título</f:facet>

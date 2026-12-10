@@ -9,7 +9,7 @@
         <h3>Registrarse</h3>
 
         <h:form id="registerForm">
-            <h:panelGrid columns="3" cellpadding="5">
+            <h:panelGrid columns="3" styleClass="form-grid" columnClasses="label">
                 <h:outputText value="Usuario:" />
                 <h:inputText id="name" value="#{register.name}" required="true"
                     requiredMessage="Introduce un nombre de usuario." />

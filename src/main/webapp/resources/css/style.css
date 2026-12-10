@@ -1,0 +1,154 @@
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h3 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+/* Plantilla */
+.layout {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 20px 0;
+}
+
+.layout>tbody>tr>td {
+    vertical-align: top;
+}
+
+.menu {
+    background-color: #2c3e50;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 180px;
+}
+
+.menu a {
+    color: #ecf0f1;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+.content {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 600px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+    text-align: center;
+    color: #7f8c8d;
+}
+
+/* Formularios */
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+    padding: 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+input[type="submit"] {
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+    margin: 4px 4px 4px 0;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+/* Tablas de datos */
+.data {
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid #b8c4d0;
+}
+
+.data th {
+    background-color: #3498db;
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1px solid #2f86c4;
+}
+
+.data td {
+    padding: 8px 10px;
+    border: 1px solid #c9d3dd;
+    vertical-align: top;
+}
+
+.data>tbody>tr:nth-child(even) {
+    background-color: #eef3f8;
+}
+
+.data>tbody>tr:hover {
+    background-color: #eaf2fb;
+}
+
+/* Ficha de detalle y formularios */
+.details {
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.details td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #dde3ea;
+}
+
+.form-grid td {
+    padding: 6px 10px;
+    vertical-align: top;
+}
+
+.label {
+    font-weight: bold;
+    color: #2c3e50;
+    white-space: nowrap;
+}
+
+.sale-image {
+    max-width: 300px;
+    border: 1px solid #c9d3dd;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.actions {
+    margin-top: 15px;
+}
+
+.actions a {
+    margin-right: 20px;
+}
+
+.content a {
+    color: #2980b9;
+}

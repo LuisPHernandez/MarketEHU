@@ -6,23 +6,24 @@
     <title>
         <ui:insert name="title">Market</ui:insert>
     </title>
+    <h:outputStylesheet library="css" name="style.css" />
 </h:head>
 
 <h:body>
-    <h1 style="text-align: center">Market</h1>
+    <h1>Market</h1>
 
-    <h:panelGrid columns="2" border="1" cellpadding="10" style="margin: 0 auto">
-        <h:panelGrid columns="1" style="background-color: lightblue">
+    <h:panelGrid columns="2" styleClass="layout">
+        <h:panelGrid columns="1" styleClass="menu">
             <ui:include src="Menu.xhtml" />
         </h:panelGrid>
 
-        <h:panelGrid columns="1">
+        <h:panelGrid columns="1" styleClass="content">
             <ui:insert name="body">En construcción...</ui:insert>
         </h:panelGrid>
     </h:panelGrid>
 
     <ui:insert name="footer">
-        <h4 style="color: blue; text-align: center">&#169; Ingeniería del Software II</h4>
+        <h4 class="footer">&#169; Ingeniería del Software II</h4>
     </ui:insert>
 </h:body>
 
