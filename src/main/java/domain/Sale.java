@@ -1,19 +1,30 @@
 package domain;
 
-import java.awt.image.BufferedImage;
-import java.io.*;
+import java.io.File;
+import java.io.IOException;
+import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
-
-import javax.imageio.ImageIO;
-import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
 import javax.xml.bind.annotation.XmlAccessType;
 import javax.xml.bind.annotation.XmlAccessorType;
 import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.XmlIDREF;
 import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+
+import configuration.ConfigXML;
 
 @SuppressWarnings("serial")
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -62,12 +73,15 @@ public class Sale implements Serializable {
 		this.pubDate = pubDate;
 		
 		if (file != null) {
-		    this.fileName = file.getName();
 			try {
-				BufferedImage img1 = ImageIO.read(file);
-				String path = "src/main/resources/images/";
-				File outputfile = new File(path + file.getName());
-			    ImageIO.write(img1, "png", outputfile);
+				Path folder = Paths.get(ConfigXML.getInstance().getImagesPath());
+				Files.createDirectories(folder);
+				// Nombre único, para evitar colisiones y problemas de caché en el navegador
+				String original = file.getName();
+				String extension = original.substring(original.lastIndexOf('.')).toLowerCase();
+				String uniqueName = UUID.randomUUID() + extension;
+				Files.copy(file.toPath(), folder.resolve(uniqueName));
+				this.fileName = uniqueName;
 			} catch(IOException ex) {
 				System.out.println("Error guardando imagen: " + ex.getMessage());
 			}

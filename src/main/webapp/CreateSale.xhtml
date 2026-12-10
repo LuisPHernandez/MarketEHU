@@ -13,7 +13,7 @@
             <h:link value="Iniciar sesión" outcome="/Login.xhtml" />
         </h:panelGroup>
 
-        <h:form id="createForm" rendered="#{login.loggedIn}">
+        <h:form id="createForm" enctype="multipart/form-data" rendered="#{login.loggedIn}">
             <h:panelGrid columns="3" cellpadding="5">
                 <h:outputText value="Título:" />
                 <h:inputText id="title" value="#{createSale.title}" required="true"
@@ -45,6 +45,10 @@
                     <f:convertDateTime pattern="yyyy-MM-dd" />
                 </h:inputText>
                 <h:message for="pubDate" style="color:red" />
+
+                <h:outputText value="Imagen:" />
+                <h:inputFile id="picture" value="#{createSale.picture}" pt:accept="image/png, image/jpeg" />
+                <h:message for="picture" style="color:red" />
 
             </h:panelGrid>
 

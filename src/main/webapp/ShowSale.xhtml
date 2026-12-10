@@ -35,6 +35,8 @@
             <h:outputText value="Vendedor:" />
             <h:outputText value="#{showSale.sale.seller.name}" />
         </h:panelGrid>
+        <h:graphicImage value="/images/#{showSale.sale.fileName}" alt="Imagen de la oferta" style="max-width: 300px"
+            rendered="#{not empty showSale.sale.fileName}" />
 
         <h:messages globalOnly="true" style="color:green" />
 

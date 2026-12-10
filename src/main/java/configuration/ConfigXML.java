@@ -161,6 +161,10 @@ public class ConfigXML {
 		}
 		return path.toString();
 	}
+	// carpeta para las fotos
+	public String getImagesPath() {
+		return Paths.get(System.getProperty("user.home"), "MarketDB", "images").toString();
+	}
 
 	public static ConfigXML getInstance() {
 		return theInstance;
