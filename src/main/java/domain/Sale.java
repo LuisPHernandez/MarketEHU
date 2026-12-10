@@ -1,13 +1,15 @@
 package domain;
 
-import java.awt.image.BufferedImage;
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
-
-import javax.imageio.ImageIO;
+import configuration.ImageConfig;
 import jakarta.persistence.*;
 
 @SuppressWarnings("serial")
@@ -53,12 +55,15 @@ public class Sale implements Serializable {
 		this.pubDate = pubDate;
 		
 		if (file != null) {
-		    this.fileName = file.getName();
 			try {
-				BufferedImage img1 = ImageIO.read(file);
-				String path = "src/main/resources/images/";
-				File outputfile = new File(path + file.getName());
-			    ImageIO.write(img1, "png", outputfile);
+				Path folder = Paths.get(ImageConfig.getImagesPath());
+				Files.createDirectories(folder);
+				// Nombre único, para evitar colisiones
+				String original = file.getName();
+				String extension = original.substring(original.lastIndexOf('.')).toLowerCase();
+				String uniqueName = UUID.randomUUID() + extension;
+				Files.copy(file.toPath(), folder.resolve(uniqueName));
+				this.fileName = uniqueName;
 			} catch(IOException ex) {
 				System.out.println("Error guardando imagen: " + ex.getMessage());
 			}

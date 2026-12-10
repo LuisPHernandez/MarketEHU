@@ -111,9 +111,9 @@ public class HibernateDataAccess {
                 throw new MustBeLaterThanTodayException(
                         ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorSaleMustBeLaterThanToday"));
             }
-            // if (file == null)
-            // throw new FileNotUploadedException(
-            // ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException"));
+            if (file == null)
+                throw new FileNotUploadedException(
+                        ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException"));
 
             db.getTransaction().begin();
 
