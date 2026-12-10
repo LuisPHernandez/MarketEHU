@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title">Market - Revisar denuncias</ui:define>
+
+    <ui:define name="body">
+        <h3>Revisar denuncias</h3>
+
+        <h:messages globalOnly="true" />
+
+        <h:panelGroup rendered="#{not login.admin}">
+            Solo el administrador puede revisar denuncias.
+        </h:panelGroup>
+
+        <h:panelGroup rendered="#{login.admin and empty reviewReports.sales}">
+            No hay denuncias pendientes.
+        </h:panelGroup>
+
+        <h:form id="reportsForm">
+            <h:dataTable value="#{reviewReports.sales}" var="sale" border="1"
+                rendered="#{not empty reviewReports.sales}">
+                <h:column>
+                    <f:facet name="header">Oferta</f:facet>
+                    #{sale.title}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Vendedor</f:facet>
+                    #{sale.seller.name}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Denuncias</f:facet>
+                    <h:dataTable value="#{sale.salaketak}" var="report" border="1">
+                        <h:column>
+                            <f:facet name="header">Denunciante</f:facet>
+                            #{report.userEmail}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Motivo</f:facet>
+                            #{report.reason}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">Decisión</f:facet>
+                            <h:commandButton value="Aceptar (eliminar oferta)"
+                                action="#{reviewReports.accept(sale, report)}" />
+                            <h:commandButton value="Rechazar (mantener oferta)"
+                                action="#{reviewReports.reject(sale, report)}" />
+                        </h:column>
+                    </h:dataTable>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>

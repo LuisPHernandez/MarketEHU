@@ -341,7 +341,6 @@ public class HibernateDataAccess {
             }
 
             sale.addSalaketa(reason, userEmail);
-            db.merge(sale);
 
             db.getTransaction().commit();
             return true;

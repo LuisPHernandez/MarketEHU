@@ -7,6 +7,8 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
+import businesslogic.BLFacade;
+import domain.Admin;
 
 @Named("login")
 @SessionScoped
@@ -18,6 +20,8 @@ public class LoginBean implements Serializable {
 
     private String userEmail;
     private String userName;
+
+    private boolean admin;
 
     public String getName() {
         return name;
@@ -47,22 +51,40 @@ public class LoginBean implements Serializable {
         return userEmail != null;
     }
 
-    public String login() {
-        Seller seller = FacadeBean.getBusinessLogic().isLogged(name, password);
-        password = null;
+    public boolean isAdmin() {
+        return admin;
+    }
 
-        if (seller == null) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Usuario o contraseña incorrectos.", null));
-            return null;
+    public String login() {
+        BLFacade facade = FacadeBean.getBusinessLogic();
+
+        Seller seller = facade.isLogged(name, password);
+        if (seller != null) {
+            password = null;
+            startSession(seller);
+            return "ok";
         }
-        startSession(seller);
-        return "ok";
+
+        Admin adminUser = facade.isAdmin(name, password);
+        password = null;
+        if (adminUser != null) {
+            startAdminSession(adminUser);
+            return "admin";
+        }
+
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Usuario o contraseña incorrectos.", null));
+        return null;
     }
 
     public void startSession(Seller seller) {
         this.userEmail = seller.getEmail();
         this.userName = seller.getName();
+    }
+
+    private void startAdminSession(Admin adminUser) {
+        this.admin = true;
+        this.userName = adminUser.getName();
     }
 
     public String logout() {
