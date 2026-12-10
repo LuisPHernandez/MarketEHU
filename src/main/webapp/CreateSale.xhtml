@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets" xmlns:pt="jakarta.faces.passthrough">
+
+<ui:composition template="/WEB-INF/facelets/templates/Plantilla.xhtml">
+    <ui:define name="title"> Market - Crear Venta</ui:define>
+
+    <ui:define name="body">
+        <h3>Crear oferta</h3>
+
+        <h:panelGroup rendered="#{not login.loggedIn}">
+            Debes iniciar sesion para poder crear una oferta.
+            <h:link value="Iniciar sesión" outcome="/Login.xhtml" />
+        </h:panelGroup>
+
+        <h:form id="createForm" rendered="#{login.loggedIn}">
+            <h:panelGrid columns="3" cellpadding="5">
+                <h:outputText value="Título:" />
+                <h:inputText id="title" value="#{createSale.title}" required="true"
+                    requiredMessage="Introduce un título." />
+                <h:message for="title" style="color:red" />
+
+                <h:outputText value="Descripción:" />
+                <h:inputTextarea id="description" value="#{createSale.description}" rows="4" required="true"
+                    requiredMessage="Introduce una descripción." />
+                <h:message for="description" style="color:red" />
+
+                <h:outputText value="Precio (€):" />
+                <h:inputText id="price" value="#{createSale.price}" required="true"
+                    requiredMessage="Introduce un precio." converterMessage="El precio debe ser un número (ej. 10.50)."
+                    validatorMessage="El precio debe ser mayor que 0.">
+                    <f:validateDoubleRange minimum="0.01" />
+                </h:inputText>
+                <h:message for="price" style="color:red" />
+
+                <h:outputText value="Estado:" />
+                <h:selectOneMenu id="status" value="#{createSale.status}">
+                    <f:selectItems value="#{createSale.statusItems}" />
+                </h:selectOneMenu>
+                <h:message for="status" style="color:red" />
+
+                <h:outputText value="Fecha de publicación:" />
+                <h:inputText id="pubDate" value="#{createSale.pubDate}" pt:type="date" required="true"
+                    requiredMessage="Elige una fecha." converterMessage="Fecha no válida.">
+                    <f:convertDateTime pattern="yyyy-MM-dd" />
+                </h:inputText>
+                <h:message for="pubDate" style="color:red" />
+
+            </h:panelGrid>
+
+            <h:commandButton value="Crear oferta" action="#{createSale.create}" />
+            <h:messages globalOnly="true" style="color:red" />
+
+        </h:form>
+    </ui:define>
+</ui:composition>
+
+</html>
