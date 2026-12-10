@@ -1,7 +1,7 @@
 package domain;
 
 import java.io.Serializable;
-import javax.persistence.*;
+import jakarta.persistence.*;
 import javax.xml.bind.annotation.XmlTransient;
 @Entity
 public class Eskaintza implements Serializable {
