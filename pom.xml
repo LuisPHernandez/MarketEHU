@@ -111,14 +111,35 @@
 			<groupId>jakarta.enterprise</groupId>
 			<artifactId>jakarta.enterprise.cdi-api</artifactId>
 			<version>${cdi.version}</version>
-			<scope>provided</scope>
 		</dependency>
 
-		<!-- Implementación de CDI (Weld) -->
+				<!-- Implementación de CDI (Weld), versión no shaded -->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
-			<artifactId>weld-servlet-shaded</artifactId>
+			<artifactId>weld-servlet-core</artifactId>
 			<version>${weld.version}</version>
+		</dependency>
+
+		<!-- Hibernate 7 necesita JBoss Logging 3.6; lo fijamos para que
+		     ninguna otra dependencia imponga una versión más antigua -->
+		<dependency>
+			<groupId>org.jboss.logging</groupId>
+			<artifactId>jboss-logging</artifactId>
+			<version>3.6.1.Final</version>
+		</dependency>
+
+		<!-- Hibernate (implementación de JPA) -->
+		<dependency>
+			<groupId>org.hibernate.orm</groupId>
+			<artifactId>hibernate-core</artifactId>
+			<version>7.4.16.Final</version>
+		</dependency>
+
+		<!-- Driver JDBC de MariaDB -->
+		<dependency>
+			<groupId>org.mariadb.jdbc</groupId>
+			<artifactId>mariadb-java-client</artifactId>
+			<version>3.5.0</version>
 		</dependency>
 
 		<dependency>
