@@ -3,13 +3,11 @@ package domain;
 import java.io.Serializable;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import javax.xml.bind.annotation.XmlID;
 
 @Entity
 public class Admin implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    @XmlID
     @Id
     private String email;
     private String name;

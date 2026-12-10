@@ -2,7 +2,6 @@ package domain;
 
 import java.io.Serializable;
 import jakarta.persistence.*;
-import javax.xml.bind.annotation.XmlTransient;
 @Entity
 public class Eskaintza implements Serializable {
     @Id 
@@ -32,7 +31,6 @@ public class Eskaintza implements Serializable {
     public void setMessage(String message) { this.message = message; }
     public Seller getSeller() { return seller; }
     public void setSeller(Seller seller) { this.seller = seller; }
-    @XmlTransient
     public Eskaera getEskaera() { 
         return eskaera; 
     }

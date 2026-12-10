@@ -11,7 +11,6 @@ import java.util.Objects;
 import java.util.ResourceBundle;
 
 import javax.imageio.ImageIO;
-import javax.jws.WebMethod;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
@@ -191,7 +190,6 @@ public class HibernateDataAccess {
         return resizedImage;
     }
 
-    @WebMethod
     public Seller isLogged(String log, String pass) {
         TypedQuery<Seller> query = db.createQuery("SELECT s FROM Seller s WHERE s.name=?1 AND s.pass=?2", Seller.class);
         query.setParameter(1, log);
@@ -202,7 +200,6 @@ public class HibernateDataAccess {
             return null;
     }
 
-    @WebMethod
     public Seller isRegister(String erabiltzaile, String helbidea, String pass, String confirmPass) {
         if (!pass.equals(confirmPass)) {
             return null;
@@ -356,7 +353,6 @@ public class HibernateDataAccess {
         }
     }
 
-    @WebMethod
     public List<Sale> getReportedSales() {
         try {
             TypedQuery<Sale> query = db.createQuery(
@@ -440,7 +436,6 @@ public class HibernateDataAccess {
         }
     }
 
-    @WebMethod
     public List<Sale> getClaimedSales() {
         try {
             TypedQuery<Sale> query = db.createQuery(

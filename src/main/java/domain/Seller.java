@@ -8,38 +8,27 @@ import java.util.List;
 import java.util.Objects;
 
 import jakarta.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.XmlTransient;
 
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Seller implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	@XmlID
 	@Id
 	private String email;
 	private String name;
 	private String pass;
 
-	@XmlTransient
 	@OneToMany(mappedBy = "seller", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
 
-	@XmlTransient
 	@OneToMany(mappedBy = "buyer", fetch = FetchType.LAZY)
 	private List<Sale> purchasedSales = new ArrayList<Sale>();
 
-	@XmlTransient
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "seller_basket")
 	private List<Sale> basket = new ArrayList<>();
 
-	// --- AQUI ESTABA EL ERROR: Faltaba el @XmlTransient para evitar el bucle ---
-	@XmlTransient
 	@OneToMany(mappedBy = "seller", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 	private List<Mugimenduak> movements = new ArrayList<>();
 

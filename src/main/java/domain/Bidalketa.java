@@ -2,11 +2,7 @@ package domain;
 
 import java.io.Serializable;
 import jakarta.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlTransient;
 
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Bidalketa implements Serializable {
 
@@ -17,7 +13,6 @@ public class Bidalketa implements Serializable {
     private String trackingNumber;
     private String egoera;
 
-    @XmlTransient
     @OneToOne(mappedBy = "bidalketa")
     private Sale sale;
 
